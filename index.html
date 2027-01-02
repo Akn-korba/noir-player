@@ -73,6 +73,7 @@
 </head>
 <body>
   <div class="splash" id="splash"><div class="splash-logo">N<span>O</span>IR</div></div>
+  <script>window.setTimeout(function(){var s=document.getElementById("splash");if(s)s.classList.add("hide");},2200);</script>
   <main class="app">
     <header>
       <div class="head-left">
@@ -243,7 +244,9 @@ render=function(){renderWithAlbumCovers();albumCoverUrls.forEach(u=>URL.revokeOb
 // NOIR v1.0 BETA — presentation, navigation and persistent preferences.
 const NOIR_DEFAULTS={accent:'green',island:true,glass:true,coverBlur:true};
 const NOIR_COLORS={green:['#c1ff72','193,255,114'],turquoise:['#65f4df','101,244,223'],blue:['#70aaff','112,170,255'],purple:['#bb91ff','187,145,255'],pink:['#ff8fc7','255,143,199'],orange:['#ffad69','255,173,105'],white:['#f1f5f2','241,245,242'],gold:['#f4ce72','244,206,114']};
-let noirPrefs={...NOIR_DEFAULTS,...JSON.parse(localStorage.getItem('noir-v1-settings')||'{}')};
+let noirStoredPrefs={};
+try{noirStoredPrefs=JSON.parse(localStorage.getItem('noir-v1-settings')||'{}')||{};}catch(e){console.warn('NOIR ayarları okunamadı; varsayılanlar kullanılıyor.',e)}
+let noirPrefs={...NOIR_DEFAULTS,...noirStoredPrefs};
 function saveNoirPrefs(){localStorage.setItem('noir-v1-settings',JSON.stringify(noirPrefs));applyNoirPrefs()}
 function applyNoirPrefs(){const c=NOIR_COLORS[noirPrefs.accent]||NOIR_COLORS.green;document.documentElement.style.setProperty('--accent',c[0]);document.documentElement.style.setProperty('--accent-rgb',c[1]);$('dynamicIsland').style.display=noirPrefs.island?'':'none';document.body.classList.toggle('no-glass',!noirPrefs.glass);document.querySelectorAll('.hero').forEach(x=>x.style.display='none')}
 function showNoirSettings(){const colors=Object.entries(NOIR_COLORS).map(([k,v])=>`<button class="swatch" data-color="${k}" title="${k}" style="background:${v[0]}"></button>`).join('');openFeatureModal('NOIR ayarları',`<b>Vurgu rengi</b><div class="settings-colors">${colors}</div><div class="setting-line"><span>Dynamic Island mini oynatıcı</span><input id="prefIsland" type="checkbox" ${noirPrefs.island?'checked':''}></div><div class="setting-line"><span>Liquid Glass efektleri</span><input id="prefGlass" type="checkbox" ${noirPrefs.glass?'checked':''}></div><div class="setting-line"><span>Kapak bulanık arka planı</span><input id="prefBlur" type="checkbox" ${noirPrefs.coverBlur?'checked':''}></div><p style="font-size:11px;color:var(--muted)">Tercihler bu cihazda saklanır. Müzik arşivine dokunulmaz.</p>`);$('modalFields').querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{noirPrefs.accent=b.dataset.color;saveNoirPrefs();$('modalFields').querySelectorAll('[data-color]').forEach(x=>x.style.outline=x===b?'2px solid white':'none')});$('prefIsland').onchange=e=>{noirPrefs.island=e.target.checked;saveNoirPrefs()};$('prefGlass').onchange=e=>{noirPrefs.glass=e.target.checked;saveNoirPrefs()};$('prefBlur').onchange=e=>{noirPrefs.coverBlur=e.target.checked;saveNoirPrefs()}}
@@ -257,7 +260,7 @@ document.querySelectorAll('[data-home-view]').forEach(b=>b.onclick=()=>goView(b.
 $('settingsBtn').onclick=()=>{closeDrawer();showNoirSettings()};$('aboutBtn').onclick=()=>{closeDrawer();openFeatureModal('NOIR hakkında','<p>NOIR v1.0 BETA</p><p>Kişisel, çevrimdışı müzik alanın. Şarkıların ve dinleme kayıtların bu cihazın tarayıcı depolamasında tutulur.</p><p style="color:var(--muted);font-size:12px">Not: Tarayıcı verilerini temizlemek yerel müzik kitaplığını silebilir. Orijinal ses dosyalarını ayrıca yedekle.</p>')};
 const oldRenderV1=render;render=function(){oldRenderV1();$('homeAlbumCount').textContent=albums.length+' albüm';$('homeFavCount').textContent=tracks.filter(t=>t.favorite).length+' şarkı';$('homeTrackCount').textContent=tracks.length+' parça'};
 function updateNetwork(){const el=document.querySelector('.offline');if(!el)return;const online=navigator.onLine;el.textContent=online?'● ONLINE':'● OFFLINE';el.style.color=online?'#ff7777':'var(--accent)';el.style.borderColor=online?'#ff777755':'rgba(var(--accent-rgb),.3)'}window.addEventListener('online',updateNetwork);window.addEventListener('offline',updateNetwork);updateNetwork();applyNoirPrefs();
-window.addEventListener('load',()=>setTimeout(()=>$('splash')?.classList.add('hide'),1250));
+window.addEventListener('load',()=>setTimeout(()=>{const s=$('splash');if(s)s.classList.add('hide')},700));
 
 </script>
 </body>
