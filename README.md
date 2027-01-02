@@ -21,3 +21,9 @@ Müzik dosyaları ve dinleme geçmişi cihazın tarayıcısında saklanır; ciha
 
 ## iPhone'a ekleme
 GitHub Pages bağlantını Safari'de aç → Paylaş → Ana Ekrana Ekle. İlk açılışta uygulama kabuğunun önbelleğe alınması için internet bağlantısı gerekir.
+
+## v1.0 BETA interaction/layout hotfix
+- Restores the missing song import input and button, Play All button, and Shuffle button that the startup script expects.
+- Moves the four-item navigation bar to the bottom edge and places the player immediately above it.
+- Updates the service-worker cache name so deployed browsers fetch the repaired app shell.
+- Keeps the existing `noir-library` IndexedDB database and its `tracks`, `albums`, and `listens` stores unchanged. Do not clear site data when updating.

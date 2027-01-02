@@ -69,7 +69,29 @@
     .drawer{left:auto;right:0;border-right:0;border-left:1px solid #ffffff25;box-shadow:-25px 0 70px #0008;transform:translateX(105%)}
     @media(max-width:520px){.bottom-nav{bottom:112px}.app{padding-bottom:220px}.home-grid{gap:9px}.home-tile{min-height:118px;padding:15px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-  </style>
+  
+/* NOIR interaction + bottom dock repair */
+.header-actions{display:flex;align-items:center;gap:10px}
+.add-song-btn{white-space:nowrap;padding:10px 13px;border-radius:14px;font-size:12px}
+.library-actions{display:flex;align-items:center;gap:7px}
+.library-actions .btn{padding:8px 11px;border-radius:13px;font-size:11px;white-space:nowrap}
+.section-head>div:first-child{min-width:0}
+.bottom-nav{bottom:0!important;z-index:30;padding:7px 7px calc(7px + env(safe-area-inset-bottom))!important;border-radius:22px 22px 0 0!important;width:100%!important;max-width:780px!important;left:50%;}
+.player{bottom:calc(70px + env(safe-area-inset-bottom))!important;z-index:25!important;border-radius:24px!important;}
+.app{padding-bottom:260px!important}
+@media(max-width:520px){
+  header{gap:8px}
+  .header-actions{gap:7px}
+  .offline{font-size:8px;padding:7px 8px;letter-spacing:.08em}
+  .add-song-btn{font-size:11px;padding:9px 10px}
+  .library-actions{gap:5px}
+  .library-actions .btn{font-size:10px;padding:8px 9px}
+  .bottom-nav{bottom:0!important;width:100%!important;max-width:none!important;border-left:0!important;border-right:0!important;border-bottom:0!important;border-radius:20px 20px 0 0!important}
+  .player{bottom:calc(70px + env(safe-area-inset-bottom))!important;padding-left:12px;padding-right:12px}
+  .app{padding-bottom:255px!important}
+}
+
+</style>
 </head>
 <body>
   <div class="splash" id="splash"><div class="splash-logo">N<span>O</span>IR</div></div>
@@ -80,7 +102,7 @@
         <button class="icon-btn" id="menuBtn" aria-label="Menüyü aç"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         <div class="brand">N<span>O</span>IR</div>
       </div>
-      <div class="offline">● OFFLINE FIRST</div>
+      <div class="header-actions"><div class="offline">● OFFLINE FIRST</div><button class="btn primary add-song-btn" id="addBtn" type="button">＋ Şarkı ekle</button><input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac" multiple hidden></div>
     </header>
     <section class="home-intro">
       <div class="eyebrow">YOUR PERSONAL SOUNDSPACE</div>
@@ -94,7 +116,7 @@
       </div>
     </section>
     <section>
-      <div class="section-head"><h2 id="viewTitle">Kitaplığın</h2><span class="count" id="count">0 PARÇA</span></div>
+      <div class="section-head"><div><h2 id="viewTitle">Kitaplığın</h2><span class="count" id="count">0 PARÇA</span></div><div class="library-actions"><button class="btn" id="shuffleBtn" type="button">⤨ Karışık</button><button class="btn primary" id="playAllBtn" type="button">▶ Tümünü çal</button></div></div>
       <input class="search" id="search" type="search" placeholder="Şarkı veya dosya ara…" autocomplete="off">
       <div class="songs" id="songs"></div>
     </section>
