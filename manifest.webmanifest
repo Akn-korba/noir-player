@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "NOIR — Offline Music Player",
+  "name": "NOIR — Your Personal Soundspace",
   "short_name": "NOIR",
   "start_url": "./",
   "scope": "./",
@@ -8,7 +8,7 @@
   "orientation": "portrait",
   "background_color": "#080a09",
   "theme_color": "#080a09",
-  "description": "Your music. Your space.",
+  "description": "NOIR v1.0 BETA — kişisel çevrimdışı müzik alanın.",
   "icons": [
     {
       "src": "./icon-192.png",

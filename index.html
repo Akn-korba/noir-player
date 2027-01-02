@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080a09">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="NOIR — Your music. Your space.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="NOIR">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <title>NOIR — Offline Music</title>
+  <title>NOIR — Your Personal Soundspace</title>
   <style>
     :root{color-scheme:dark;--bg:#070908;--white:#f4f7f3;--muted:#929b93;--green:#c1ff72;--line:rgba(255,255,255,.17)}
     *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--white);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;background:radial-gradient(ellipse 65% 45% at 50% -10%,rgba(166,255,104,.17),transparent 70%),radial-gradient(ellipse 55% 38% at 100% 42%,rgba(132,160,145,.10),transparent 72%),#070908;background-attachment:fixed;overflow-x:hidden}
@@ -50,9 +51,28 @@
     .feature-modal{max-height:min(76vh,680px);overflow:auto}.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.stat-card{padding:14px;border:1px solid #ffffff1c;border-radius:17px;background:#ffffff09}.stat-card small{display:block;color:var(--muted);font-size:10px}.stat-card strong{display:block;color:var(--green);font-size:22px;margin-top:4px}.week-bars{height:125px;display:flex;align-items:end;gap:8px;padding:10px 4px}.week-day{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:6px;height:100%;font-size:10px;color:var(--muted)}.week-bar{width:100%;min-height:3px;border-radius:7px 7px 3px 3px;background:linear-gradient(#d5ffa0,#80c83c)}.rank-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff12}.rank-row:last-child{border:0}.rank-num{color:var(--green);font-size:12px;width:20px}.rank-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rank-count{font-size:11px;color:var(--muted)}.eq-row{display:grid;grid-template-columns:45px 1fr 36px;align-items:center;gap:9px;margin:15px 0;font-size:12px}.eq-row input{width:100%}.queue-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #ffffff14}.queue-row span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.queue-row small{color:var(--muted)}
     .drawer{left:auto;right:0;border-right:0;border-left:1px solid #ffffff25;box-shadow:-25px 0 70px #0008;transform:translateX(105%)}
     @media(max-width:520px){.dynamic-island{top:calc(7px + env(safe-area-inset-top))}}
+
+    /* NOIR 1.0 BETA — liquid glass layer */
+    :root{--accent:#c1ff72;--accent-rgb:193,255,114;--glass:1}
+    .brand span,.hero h1 em,.art,.fav-btn.on{color:var(--accent)!important}
+    .btn.primary,.control.main{background:linear-gradient(135deg,color-mix(in srgb,var(--accent),white 18%),var(--accent));border-color:var(--accent);color:#10150d}
+    .offline{color:var(--accent);border-color:rgba(var(--accent-rgb),.3)}
+    .hero{display:none}
+    .home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 28px}
+    .home-tile{min-height:132px;text-align:left;padding:18px;border:1px solid #ffffff24;border-radius:24px;background:linear-gradient(145deg,#ffffff1c,#ffffff08);box-shadow:inset 0 1px 0 #ffffff20,0 12px 30px #0003;backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px);}
+    .home-tile .tile-icon{font-size:25px;color:var(--accent);display:block;margin-bottom:14px}.home-tile b{display:block;font-size:16px}.home-tile small{display:block;color:var(--muted);margin-top:5px}
+    .home-heading{font-size:clamp(30px,7vw,44px);letter-spacing:-.06em;margin:4px 0 7px}.home-sub{color:var(--muted);font-size:13px;margin:0 0 23px}
+    .bottom-nav{position:fixed;z-index:7;bottom:105px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:7px;border:1px solid #ffffff2b;border-radius:24px;background:rgba(28,34,30,.72);box-shadow:0 12px 40px #0006,inset 0 1px 0 #ffffff30;backdrop-filter:blur(35px) saturate(190%);-webkit-backdrop-filter:blur(35px);width:min(440px,calc(100% - 30px));justify-content:space-around}
+    .bottom-nav button{flex:1;border:0;border-radius:17px;background:transparent;color:#aab3aa;padding:9px 4px;font-size:10px}.bottom-nav button span{display:block;font-size:17px;margin-bottom:2px}.bottom-nav button.active{background:rgba(var(--accent-rgb),.13);color:var(--accent)}
+    .splash{position:fixed;inset:0;z-index:100;background:#050706;display:grid;place-items:center;transition:opacity .65s ease,visibility .65s}.splash.hide{opacity:0;visibility:hidden}.splash-logo{font-size:clamp(48px,12vw,76px);font-weight:850;letter-spacing:.23em;animation:logoIn 1.15s cubic-bezier(.2,.8,.2,1) both}.splash-logo span{color:var(--accent);display:inline-block;animation:oPulse 1.35s ease-in-out both}@keyframes logoIn{from{opacity:0;transform:scale(.76);filter:blur(12px)}to{opacity:1;transform:scale(1);filter:blur(0)}}@keyframes oPulse{50%{transform:scale(1.8);text-shadow:0 0 35px var(--accent)}}
+    .settings-colors{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}.swatch{height:39px;border-radius:13px;border:2px solid #ffffff25;cursor:pointer}.setting-line{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #ffffff16;font-size:13px}.setting-line input{accent-color:var(--accent)}
+    .drawer{left:auto;right:0;border-right:0;border-left:1px solid #ffffff25;box-shadow:-25px 0 70px #0008;transform:translateX(105%)}
+    @media(max-width:520px){.bottom-nav{bottom:112px}.app{padding-bottom:220px}.home-grid{gap:9px}.home-tile{min-height:118px;padding:15px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
+  <div class="splash" id="splash"><div class="splash-logo">N<span>O</span>IR</div></div>
   <main class="app">
     <header>
       <div class="head-left">
@@ -61,14 +81,15 @@
       </div>
       <div class="offline">● OFFLINE FIRST</div>
     </header>
-    <section class="hero">
-      <div class="eyebrow">A quieter kind of listening</div>
-      <h1>Your music.<br><em>Your space.</em></h1>
-      <p class="intro">Kendi arşivin. Kendi ritmin. İnternet, hesap ve reklam olmadan.</p>
-      <div class="actions">
-        <button class="btn primary" id="addBtn">＋ Müzik ekle</button>
-        <button class="btn" id="playAllBtn">▶ Hepsini çal</button><button class="btn" id="shuffleBtn" aria-pressed="false">⤨ Karışık</button>
-        <input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac" multiple hidden>
+    <section class="home-intro">
+      <div class="eyebrow">YOUR PERSONAL SOUNDSPACE</div>
+      <h1 class="home-heading">Merhaba, <em>müzik.</em></h1>
+      <p class="home-sub">Kendi arşivin. Kendi ritmin. Tamamen sana ait.</p>
+      <div class="home-grid">
+        <button class="home-tile" data-home-view="album-list"><span class="tile-icon">▧</span><b>Albümler</b><small id="homeAlbumCount">0 albüm</small></button>
+        <button class="home-tile" data-home-view="favorites"><span class="tile-icon">♡</span><b>Favoriler</b><small id="homeFavCount">0 şarkı</small></button>
+        <button class="home-tile" data-home-view="library"><span class="tile-icon">♫</span><b>Tüm Şarkılar</b><small id="homeTrackCount">0 parça</small></button>
+        <button class="home-tile" data-home-view="recent"><span class="tile-icon">◷</span><b>Son Eklenenler</b><small>En yeni parçaların</small></button>
       </div>
     </section>
     <section>
@@ -76,7 +97,7 @@
       <input class="search" id="search" type="search" placeholder="Şarkı veya dosya ara…" autocomplete="off">
       <div class="songs" id="songs"></div>
     </section>
-    <p class="hint">NOIR v0.5 · Müziklerin bu cihazdaki özel kitaplığında saklanır.</p>
+    <p class="hint">NOIR v1.0 BETA · Your music. Your space.</p>
   </main>
 
   <button class="dynamic-island" id="dynamicIsland" aria-label="Mini oynatıcıyı genişlet"><span class="di-art">♫</span><span class="di-copy"><b id="diTitle">NOIR</b><small id="diSub">Your music. Your space.</small></span><span class="di-wave"><i></i><i></i><i></i><i></i></span></button><div class="di-expanded" id="diExpanded"><div class="di-expanded-top"><b id="diExpandedTitle">Şimdi çalıyor</b><button class="icon-btn" id="diClose" aria-label="Kapat">×</button></div><div class="di-expanded-name" id="diExpandedName">Henüz şarkı seçilmedi</div><div class="di-expanded-controls"><button id="diPrev">Önceki</button><button id="diToggle">Oynat / Duraklat</button><button id="diNext">Sonraki</button><button id="diRepeat">Tekrar: Kapalı</button></div></div>
@@ -90,6 +111,8 @@
     <div class="drawer-label">NOIR</div>
     <button class="drawer-item" id="statsBtn"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M8 16v-5M13 16V7M18 16v-9"/></svg><span>Dinleme istatistikleri</span></button>
     <button class="drawer-item" id="queueBtn"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7M18 15l3 3-3 3"/></svg><span>Sıradaki şarkılar</span></button>
+    <button class="drawer-item" id="settingsBtn"><span>⚙</span><span>Ayarlar</span></button>
+    <button class="drawer-item" id="aboutBtn"><span>ⓘ</span><span>Hakkında</span></button>
     <button class="drawer-item" id="equalizerBtn"><svg viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16M2 9h6M9 15h6M16 7h6"/></svg><span>Ekolayzır</span></button>
     <button class="btn drawer-create" id="createAlbumBtn">＋ Albüm oluştur</button>
   </aside>
@@ -102,6 +125,12 @@
     </div>
   </div>
 
+  <nav class="bottom-nav" aria-label="Ana gezinme">
+    <button class="active" data-nav-view="home"><span>⌂</span>Ana Sayfa</button>
+    <button data-nav-view="album-list"><span>▧</span>Albümler</button>
+    <button data-nav-view="favorites"><span>♡</span>Favoriler</button>
+    <button data-nav-view="library"><span>♫</span>Şarkılar</button>
+  </nav>
   <footer class="player">
     <div class="player-inner">
       <div class="now">
@@ -209,6 +238,26 @@ createAlbum=function(){openModal('Yeni albüm oluştur','Albümüne isim, renk v
 addToAlbum=function(id){if(!albums.length){openModal('Albüm oluştur','Bu şarkıyı eklemek için yeni albüm oluştur.',albumFormFields(),()=>saveAlbumFromForm(id));return}openModal('Albüme ekle','Şarkının ekleneceği albümü seç.','<select id="albumSelect">'+albums.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')+'</select><button class="btn" id="modalCreateAlbum" style="margin-top:10px;width:100%">＋ Yeni albüm oluştur</button>',async()=>{const t=await getTrack(id);if(t){t.albumId=$('albumSelect').value;await storeTx(TRACKS,'readwrite',s=>s.put(t))}await refresh();closeModal()});$('modalCreateAlbum').onclick=()=>openModal('Yeni albüm oluştur','Albümüne isim, renk ve istersen kapak görseli seç.',albumFormFields(),()=>saveAlbumFromForm(id))};
 const renderWithAlbumCovers=render;
 render=function(){renderWithAlbumCovers();albumCoverUrls.forEach(u=>URL.revokeObjectURL(u));albumCoverUrls=[];document.querySelectorAll('#drawerAlbums [data-album]').forEach(btn=>{const a=albums.find(x=>x.id===btn.dataset.album);if(!a)return;btn.style.backgroundColor=(a.color||'#c1ff72')+'18';btn.style.borderColor=(a.color||'#c1ff72')+'35';if(a.cover){const u=URL.createObjectURL(a.cover);albumCoverUrls.push(u);const im=document.createElement('img');im.src=u;im.alt='';im.className='album-thumb';im.style.cssText='width:30px;height:30px;object-fit:cover;border-radius:9px';const old=btn.querySelector('svg');if(old)old.replaceWith(im);else btn.prepend(im)}})};
+
+
+// NOIR v1.0 BETA — presentation, navigation and persistent preferences.
+const NOIR_DEFAULTS={accent:'green',island:true,glass:true,coverBlur:true};
+const NOIR_COLORS={green:['#c1ff72','193,255,114'],turquoise:['#65f4df','101,244,223'],blue:['#70aaff','112,170,255'],purple:['#bb91ff','187,145,255'],pink:['#ff8fc7','255,143,199'],orange:['#ffad69','255,173,105'],white:['#f1f5f2','241,245,242'],gold:['#f4ce72','244,206,114']};
+let noirPrefs={...NOIR_DEFAULTS,...JSON.parse(localStorage.getItem('noir-v1-settings')||'{}')};
+function saveNoirPrefs(){localStorage.setItem('noir-v1-settings',JSON.stringify(noirPrefs));applyNoirPrefs()}
+function applyNoirPrefs(){const c=NOIR_COLORS[noirPrefs.accent]||NOIR_COLORS.green;document.documentElement.style.setProperty('--accent',c[0]);document.documentElement.style.setProperty('--accent-rgb',c[1]);$('dynamicIsland').style.display=noirPrefs.island?'':'none';document.body.classList.toggle('no-glass',!noirPrefs.glass);document.querySelectorAll('.hero').forEach(x=>x.style.display='none')}
+function showNoirSettings(){const colors=Object.entries(NOIR_COLORS).map(([k,v])=>`<button class="swatch" data-color="${k}" title="${k}" style="background:${v[0]}"></button>`).join('');openFeatureModal('NOIR ayarları',`<b>Vurgu rengi</b><div class="settings-colors">${colors}</div><div class="setting-line"><span>Dynamic Island mini oynatıcı</span><input id="prefIsland" type="checkbox" ${noirPrefs.island?'checked':''}></div><div class="setting-line"><span>Liquid Glass efektleri</span><input id="prefGlass" type="checkbox" ${noirPrefs.glass?'checked':''}></div><div class="setting-line"><span>Kapak bulanık arka planı</span><input id="prefBlur" type="checkbox" ${noirPrefs.coverBlur?'checked':''}></div><p style="font-size:11px;color:var(--muted)">Tercihler bu cihazda saklanır. Müzik arşivine dokunulmaz.</p>`);$('modalFields').querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{noirPrefs.accent=b.dataset.color;saveNoirPrefs();$('modalFields').querySelectorAll('[data-color]').forEach(x=>x.style.outline=x===b?'2px solid white':'none')});$('prefIsland').onchange=e=>{noirPrefs.island=e.target.checked;saveNoirPrefs()};$('prefGlass').onchange=e=>{noirPrefs.glass=e.target.checked;saveNoirPrefs()};$('prefBlur').onchange=e=>{noirPrefs.coverBlur=e.target.checked;saveNoirPrefs()}}
+function goView(view){closeDrawer();$('search').value='';if(view==='home'){currentView='library';currentAlbumId=null;$('viewTitle').textContent='Kitaplığın';$('songs').innerHTML='<div class="empty"><strong>NOIR ana sayfası</strong>Bir koleksiyon seçerek keşfetmeye başla.</div>';document.querySelectorAll('[data-nav-view]').forEach(b=>b.classList.toggle('active',b.dataset.navView==='home'));return}if(view==='album-list'){currentView='album-list';currentAlbumId=null;$('viewTitle').textContent='Albümler';renderAlbumOverview();document.querySelectorAll('[data-nav-view]').forEach(b=>b.classList.toggle('active',b.dataset.navView==='album-list'));return}currentView=view;currentAlbumId=null;queue=[];if(view==='recent'){$('viewTitle').textContent='Son Eklenenler';renderRecent()}else render();document.querySelectorAll('[data-nav-view]').forEach(b=>b.classList.toggle('active',b.dataset.navView===view))}
+function renderAlbumOverview(){const root=$('songs');$('count').textContent=albums.length+' ALBÜM';root.innerHTML=albums.length?albums.map(a=>`<button class="home-tile" data-open-album="${a.id}" style="width:100%;min-height:90px;margin-bottom:9px;text-align:left"><span class="tile-icon">▧</span><b>${esc(a.name)}</b><small>${tracks.filter(t=>t.albumId===a.id).length} şarkı</small></button>`).join(''):'<div class="empty"><strong>Henüz albüm yok.</strong>Menüden yeni bir albüm oluşturabilirsin.</div>'}
+function renderRecent(){const sorted=[...tracks].sort((a,b)=>(b.added||0)-(a.added||0));$('count').textContent=sorted.length+' PARÇA';$('songs').innerHTML=sorted.length?sorted.map(t=>`<div class="song-shell"><div class="song"><div class="art">♫</div><div class="song-info"><div class="song-title">${esc(t.name)}</div><div class="song-sub">${new Date(t.added||Date.now()).toLocaleDateString('tr-TR')}</div></div><button class="fav-btn ${t.favorite?'on':''}" data-fav="${t.id}">♡</button><button class="song-play" data-play="${t.id}">▶</button></div></div>`).join(''):'<div class="empty"><strong>Henüz müzik eklenmedi.</strong>İlk parçanı ekle.</div>'}
+const baseRefresh=refresh;refresh=async function(){await baseRefresh();$('homeAlbumCount').textContent=albums.length+' albüm';$('homeFavCount').textContent=tracks.filter(t=>t.favorite).length+' şarkı';$('homeTrackCount').textContent=tracks.length+' parça';if(currentView==='album-list')renderAlbumOverview();if(currentView==='recent')renderRecent()};
+const baseActiveTracks=activeTracks;activeTracks=function(){if(currentView==='recent')return [...tracks].sort((a,b)=>(b.added||0)-(a.added||0));if(currentView==='album-list')return [];return baseActiveTracks()};
+$('songs').addEventListener('click',e=>{const album=e.target.closest('[data-open-album]');if(album){currentView='album';currentAlbumId=album.dataset.openAlbum;render();document.querySelectorAll('[data-nav-view]').forEach(b=>b.classList.remove('active'))}});
+document.querySelectorAll('[data-home-view]').forEach(b=>b.onclick=()=>goView(b.dataset.homeView));document.querySelectorAll('[data-nav-view]').forEach(b=>b.onclick=()=>goView(b.dataset.navView));
+$('settingsBtn').onclick=()=>{closeDrawer();showNoirSettings()};$('aboutBtn').onclick=()=>{closeDrawer();openFeatureModal('NOIR hakkında','<p>NOIR v1.0 BETA</p><p>Kişisel, çevrimdışı müzik alanın. Şarkıların ve dinleme kayıtların bu cihazın tarayıcı depolamasında tutulur.</p><p style="color:var(--muted);font-size:12px">Not: Tarayıcı verilerini temizlemek yerel müzik kitaplığını silebilir. Orijinal ses dosyalarını ayrıca yedekle.</p>')};
+const oldRenderV1=render;render=function(){oldRenderV1();$('homeAlbumCount').textContent=albums.length+' albüm';$('homeFavCount').textContent=tracks.filter(t=>t.favorite).length+' şarkı';$('homeTrackCount').textContent=tracks.length+' parça'};
+function updateNetwork(){const el=document.querySelector('.offline');if(!el)return;const online=navigator.onLine;el.textContent=online?'● ONLINE':'● OFFLINE';el.style.color=online?'#ff7777':'var(--accent)';el.style.borderColor=online?'#ff777755':'rgba(var(--accent-rgb),.3)'}window.addEventListener('online',updateNetwork);window.addEventListener('offline',updateNetwork);updateNetwork();applyNoirPrefs();
+window.addEventListener('load',()=>setTimeout(()=>$('splash')?.classList.add('hide'),1250));
 
 </script>
 </body>
